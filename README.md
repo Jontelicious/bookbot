@@ -6,7 +6,7 @@
 
 BookBot is my first [Boot.dev](https://www.boot.dev/) project! A small Python command-line program that reads a local plain-text file and reports its word count and character frequencies. It explores file handling, dictionaries, sorting and basic text processing without third-party dependencies.
 
-[Quick start](#quick-start) · [Example](#example) · [Implementation](#implementation)
+[Quick start](#quick-start) · [Example](#example) · [Implementation](#implementation) · [Tests](#tests)
 
 The cover is illustrative artwork, not a screenshot of the command-line output.
 
@@ -21,6 +21,10 @@ python3 main.py /path/to/book.txt
 ```
 
 Replace `/path/to/book.txt` with an existing plain-text file. No external Python packages or network access are required to analyze a local file.
+
+BookBot reads input as UTF-8 with `utf-8-sig`, which skips an optional leading byte-order mark (BOM). Decoding is strict: invalid UTF-8 produces an error.
+
+A successful run prints the report to stdout and exits with status `0`. If you supply the wrong number of arguments, an unreadable path (including a missing file or directory), or invalid UTF-8, BookBot writes a diagnostic to stderr and exits with status `1` without printing a report.
 
 ## Example
 
@@ -56,10 +60,18 @@ Remove the temporary sample when finished with `rm -- "$sample"`.
 | [`main.py`](main.py) | Argument validation, reading the input file and printing the report |
 | [`stats.py`](stats.py) | Word counting, lowercase character frequency calculation and sorting |
 
-Word counts use Python's whitespace splitting. Character counts are calculated after lowercasing each character; the printed report includes only alphabetic entries and orders them by descending frequency.
+Word counts use Python's whitespace splitting, so punctuation does not split a word. BookBot lowercases each input character individually and counts the resulting strings, including whitespace, punctuation and digits. The report shows only entries that pass `str.isalpha()`, in descending frequency. Ties follow the order in which the entries first appeared. BookBot does not normalize or casefold Unicode.
+
+## Tests
+
+Run the standard-library regression suite from the repository root:
+
+```sh
+python3 -m unittest discover -v
+```
 
 ## Project status
 
-An introductory learning project, not a full natural-language processing toolkit. The input is read entirely into memory using the interpreter's default text encoding. Missing or unreadable files and decoding errors are not handled with custom error messages. This presentation refresh preserves the original implementation.
+BookBot is an introductory learning project with basic text analysis. It reads the entire file into memory, so memory use grows with input size. It does not detect encodings or stream large files.
 
 Part of my [GitHub project collection](https://github.com/Jontelicious).
