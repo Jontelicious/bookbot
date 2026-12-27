@@ -74,4 +74,12 @@ python3 -m unittest discover -v
 
 BookBot is an introductory learning project with basic text analysis. It reads the entire file into memory, so memory use grows with input size. It does not detect encodings or stream large files.
 
+## Attribution and licensing
+
+This project originated as a guided learning project from [Boot.dev](https://www.boot.dev/). I wrote most of the implementation while following the course. The repository may also contain course-provided code snippets, tests and supporting functions.
+
+Subsequent development has focused on strict UTF-8 validation, command-line error handling, import safety and regression tests while preserving the original text-analysis behavior.
+
+No repository-wide open-source license is granted. Third-party and course-provided material remains subject to its respective rights and terms.
+
 Part of my [GitHub project collection](https://github.com/Jontelicious).
