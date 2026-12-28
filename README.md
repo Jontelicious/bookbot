@@ -53,6 +53,29 @@ o: 2
 
 Remove the temporary sample when finished with `rm -- "$sample"`.
 
+### Text analysis and input validation
+
+![Actual BookBot terminal output showing word counts, character frequencies and rejection of invalid UTF-8 input](assets/demo-terminal.png)
+
+This capture shows an actual run using original synthetic text, followed by an intentionally invalid UTF-8 input containing a truncated byte-order mark. BookBot successfully analyzes the valid text and rejects the invalid input with an error diagnostic and exit status 1.
+
+Run these commands from the repository root:
+
+```sh
+demo=$(mktemp -d)
+printf 'Build. Test. Verify.\nBuild with care. Test with purpose.\n' > "$demo/sample.txt"
+printf '\357\273' > "$demo/invalid.txt"
+
+python3 main.py "$demo/sample.txt"
+python3 main.py "$demo/invalid.txt"
+printf 'Exit status: %s\n' "$?"
+
+rm -- "$demo/sample.txt" "$demo/invalid.txt"
+rmdir -- "$demo"
+```
+
+The successful report contains nine words. The second invocation is intentionally expected to fail.
+
 ## Implementation
 
 | File | Responsibility |
